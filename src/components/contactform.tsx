@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import { inquiryOptions } from '../inquiries';
 import emailjs from '@emailjs/browser';
 import { Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 
 interface FormData {
   name: string;
   email: string;
-  projectType: string;
   message: string;
 }
 
@@ -16,11 +16,16 @@ interface FormErrors {
   message?: string;
 }
 
-function ContactForm() {
+interface ContactFormProps {
+  inquiry: string;
+  onInquiryChange: (value: string) => void;
+}
+
+function ContactForm({ inquiry, onInquiryChange }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
-    projectType: 'Web Development',
+
     message: ''
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -71,7 +76,7 @@ function ContactForm() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    if (!validateForm()) {
+    if (isSubmitting || !validateForm()) {
       return;
     }
 
@@ -91,7 +96,7 @@ function ContactForm() {
         name: formData.name,
         from_name: formData.name,
         from_email: formData.email,
-        project_type: formData.projectType,
+        project_type: inquiry || 'Other',
         message: formData.message,
         to_name: 'Von Cedric Fontanilla',
         time: new Date().toLocaleString('en-US', {
@@ -103,14 +108,14 @@ function ContactForm() {
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
       
       setSubmitStatus('success');
+      onInquiryChange('');
       setFormData({
         name: '',
         email: '',
-        projectType: 'Web Development',
+
         message: ''
       });
-    } catch (error) {
-      console.error('EmailJS error:', error);
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -118,15 +123,15 @@ function ContactForm() {
   };
 
   const getInputClassName = (fieldName: keyof FormErrors) => {
-    const baseClass = "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200";
+    const baseClass = "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors duration-200";
     const errorClass = errors[fieldName] ? "border-red-500" : "border-gray-300";
     return `${baseClass} ${errorClass}`;
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="depth-surface rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
       {submitStatus === 'success' && (
-        <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
+        <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
           <CheckCircle className="w-5 h-5 text-green-600" />
           <div>
             <p className="text-green-800 font-medium">Message sent successfully!</p>
@@ -136,7 +141,7 @@ function ContactForm() {
       )}
 
       {submitStatus === 'error' && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3">
+        <div role="alert" className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3">
           <AlertCircle className="w-5 h-5 text-red-600" />
           <div>
             <p className="text-red-800 font-medium">Failed to send message</p>
@@ -145,13 +150,16 @@ function ContactForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form noValidate onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label htmlFor="contact-name" className="block text-sm font-medium text-gray-900 mb-2">
             Name *
           </label>
           <input 
             id="contact-name"
+            required
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'name-error' : undefined}
             type="text"
             name="name"
             value={formData.name}
@@ -161,7 +169,7 @@ function ContactForm() {
             disabled={isSubmitting}
           />
           {errors.name && (
-            <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+            <p id="name-error" role="alert" className="mt-1 text-sm text-red-600 flex items-center gap-1">
               <AlertCircle className="w-4 h-4" />
               {errors.name}
             </p>
@@ -174,6 +182,9 @@ function ContactForm() {
           </label>
           <input 
             id="contact-email"
+            required
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             type="email"
             name="email"
             value={formData.email}
@@ -183,7 +194,7 @@ function ContactForm() {
             disabled={isSubmitting}
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+            <p id="email-error" role="alert" className="mt-1 text-sm text-red-600 flex items-center gap-1">
               <AlertCircle className="w-4 h-4" />
               {errors.email}
             </p>
@@ -192,43 +203,43 @@ function ContactForm() {
 
         <div>
           <label htmlFor="project-type" className="block text-sm font-medium text-gray-900 mb-2">
-            Opportunity Type
+            What do you need help with?
           </label>
           <select 
             id="project-type"
             name="projectType"
-            value={formData.projectType}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+            value={inquiry}
+            onChange={(event) => onInquiryChange(event.target.value)}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors duration-200"
             disabled={isSubmitting}
           >
-            <option value="Software Engineering Position">Software Engineering Position</option>
-            <option value="AI-Augmented Development">AI-Augmented Development</option>
-            <option value="Full-Stack Development">Full-Stack Development</option>
-            <option value="WordPress Development">WordPress Development</option>
-            <option value="Technical Consultation">Technical Consultation</option>
-            <option value="Collaboration">Collaboration</option>
-            <option value="Other">Other</option>
+            <option value="">Select what you need help with</option>
+            {inquiryOptions.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
           </select>
         </div>
 
         <div>
           <label htmlFor="contact-message" className="block text-sm font-medium text-gray-900 mb-2">
-            Message *
+            What are you doing manually or trying to improve?
           </label>
           <textarea 
             id="contact-message"
+            required
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'message-error' : undefined}
             name="message"
             value={formData.message}
             onChange={handleInputChange}
             rows={4}
             maxLength={500}
             className={getInputClassName('message')}
-            placeholder="Tell me about the opportunity, project, or role you're hiring for..."
+            placeholder="Tell me about your business, a process you’d like to improve, or a role you’re hiring for. You don’t need to know the technical details yet."
             disabled={isSubmitting}
           />
           {errors.message && (
-            <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+            <p id="message-error" role="alert" className="mt-1 text-sm text-red-600 flex items-center gap-1">
               <AlertCircle className="w-4 h-4" />
               {errors.message}
             </p>
@@ -241,7 +252,7 @@ function ContactForm() {
         <button 
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+          className="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 rounded-lg font-semibold transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <>

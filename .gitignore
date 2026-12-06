@@ -29,3 +29,6 @@ dist-ssr
 !.vercel
 
 .vercel
+
+# Original project screenshots awaiting publication clearance
+/private-assets/

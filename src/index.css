@@ -119,3 +119,291 @@
     @apply bg-background text-foreground;
   }
 }
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@theme {
+  --color-ink: #0a1733;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #deebff;
+  --color-brand-200: #b6d6ff;
+  --color-brand-300: #80b7ff;
+  --color-brand-500: #3874d9;
+  --color-brand-600: #2454c8;
+  --color-brand-700: #1c429f;
+  --color-brand-800: #142f76;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-brand-200);
+}
+
+input, textarea {
+  caret-color: var(--color-brand-700);
+}
+
+.experience-entry summary {
+  list-style: none;
+}
+
+.experience-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-entry[open] .experience-chevron {
+  transform: rotate(180deg);
+}
+
+.experience-entry summary:hover h3,
+.experience-entry summary:focus-visible h3 {
+  color: var(--color-brand-200);
+}
+
+main h2, #about p, #contact h2 + p, #services a[href="#contact"] {
+  color: #e4efff;
+}
+
+.pointer-halo {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pointer-halo::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 8px, #84bcffd9 9px, #4187ffb3 10px, #579dff30 12px, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), (any-hover: none) {
+  .pointer-halo { display: none; }
+}
+
+
+/* A single fixed scene keeps depth continuous across section boundaries. */
+.galaxy-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  perspective: 900px;
+  perspective-origin: 58% 46%;
+  pointer-events: none;
+  background: #060e20;
+}
+
+.galaxy-nebula {
+  position: absolute;
+  inset: -12%;
+  background: linear-gradient(100deg, #06112799 10%, transparent 76%),
+    url('./assets/blue-galaxy.webp') center / cover;
+  transform: translate3d(0, var(--nebula-y, 0px), -140px) scale(1.18);
+}
+
+.galaxy-stars {
+  position: absolute;
+  inset: -8% -8% calc(-1 * var(--star-tile) - 8%);
+  background-size: var(--star-tile) var(--star-tile);
+}
+
+.galaxy-stars-distant {
+  background-image:
+    radial-gradient(circle at 12% 17%, #bedbffb0 .8px, transparent 1.4px),
+    radial-gradient(circle at 74% 62%, #86affd90 .7px, transparent 1.3px),
+    radial-gradient(circle at 43% 90%, #e3edffbb .8px, transparent 1.4px);
+  transform: scale(1.09) translate3d(0, var(--far-y, 0px), -55px);
+}
+
+.galaxy-stars-near {
+  background-image:
+    radial-gradient(circle at 65% 14%, #ecf6ff 1px, #94beff99 1.6px, transparent 3px),
+    radial-gradient(circle at 17% 79%, #accaffbb 1px, transparent 1.9px);
+  transform: translate3d(0, var(--near-y, 0px), 64px);
+}
+
+main > section[id] { background-color: transparent; }
+#about, #experience, #contact { background-color: #07142d66; }
+
+@media (max-width: 639px) {
+  .galaxy-nebula { opacity: .58; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-chevron { transition: transform 180ms ease-out; }
+}
+
+.tech-banner {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem clamp(.75rem, 3vw, 3rem);
+  background: #ecf2fc;
+  color: var(--color-ink);
+}
+
+.tech-window {
+  min-width: 0;
+  max-width: 76rem;
+  flex: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 2%, black 98%, transparent);
+}
+
+.tech-track, .tech-list, .tech-list li {
+  display: flex;
+  align-items: center;
+}
+
+.tech-track {
+  width: max-content;
+  animation: tech-scroll 42s linear infinite;
+}
+
+.tech-list li {
+  gap: .65rem;
+  padding-inline: 1.5rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.tech-list img { object-fit: contain; }
+
+@keyframes tech-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-track { animation-duration: 120s !important; }
+}
+
+/* The orbital rim sits behind each section on a separate perspective plane. */
+main > section[id] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --orbit-angle: -24deg;
+  --orbit-depth: 62deg;
+}
+
+main > section[id]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: clamp(28rem, 70vw, 75rem);
+  aspect-ratio: 1;
+  top: clamp(-24rem, -18vw, -7rem);
+  right: -12%;
+  border-radius: 50%;
+  border: 2px solid #8bbdffa3;
+  border-bottom-color: #478ced26;
+  box-shadow: 0 6px 0 -2px #183d72, inset 0 1px 0 #c2e1ff73;
+  transform: perspective(900px) rotateZ(var(--orbit-angle)) rotateX(var(--orbit-depth));
+}
+
+main > section:nth-of-type(even)::before {
+  right: auto;
+  left: -16%;
+  --orbit-angle: 19deg;
+}
+
+#home::before { --orbit-angle: -36deg; }
+#about::before { --orbit-depth: 48deg; }
+#experience::before { --orbit-angle: 34deg; }
+
+.depth-surface, .experience-panel, .about-panel {
+  box-shadow: 0 2px 0 #88a9d4, 0 6px 0 #18375e, 0 18px 32px -16px #030a1ce6;
+}
+
+.experience-panel, .about-panel {
+  background: #0c1c35eb;
+  border: 1px solid #779acd55;
+  border-radius: 1rem;
+  padding-inline: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.about-panel { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
+.hero figure img { box-shadow: 3px 4px 0 #4985db, 8px 12px 24px #020a1c88; }
+.tech-banner { position: relative; box-shadow: 0 4px 0 #6789bd, 0 10px 22px -10px #030a1c; }
+
+.depth-surface:is(:hover, :focus-within) {
+  box-shadow: 0 2px 0 #a3cbff, 0 7px 0 #29558e, 0 22px 38px -14px #030a1ce6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .depth-surface { transition: box-shadow 200ms ease, border-color 200ms ease; }
+
+  @supports (animation-timeline: view()) {
+    main > section[id] { view-timeline-name: --section-orbit; }
+
+    main > section[id]::before {
+      animation: orbit-pass linear both;
+      animation-timeline: --section-orbit;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes orbit-pass {
+  from { transform: perspective(900px) translateY(-2rem) rotateZ(var(--orbit-angle)) rotateX(var(--orbit-depth)) translateZ(-50px); }
+  to { transform: perspective(900px) translateY(5rem) rotateZ(calc(var(--orbit-angle) + 12deg)) rotateX(calc(var(--orbit-depth) - 12deg)) translateZ(35px); }
+}
+
+/* Solid surface colors also serve browsers without backdrop filtering. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .depth-surface, .experience-panel, .about-panel, .portfolio-footer {
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+      background-image: linear-gradient(135deg, #ffffff24, transparent 48%);
+    }
+
+    .depth-surface {
+      background-color: rgb(238 246 255 / 87%);
+      border-color: #d8eaffba;
+    }
+
+    .experience-panel, .about-panel, .portfolio-footer {
+      background-color: rgb(10 26 51 / 76%);
+      border-color: #9bbde866;
+    }
+
+    .portfolio-footer { border-top: 1px solid #9bbde855; }
+  }
+}
+
+.depth-surface :is(input, select, textarea) {
+  background-color: #f8fbff;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  nav { background-color: white; backdrop-filter: none; }
+  .experience-panel, .about-panel { background-color: #0c1c35; }
+}
