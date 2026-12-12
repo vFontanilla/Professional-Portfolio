@@ -10,40 +10,38 @@ export default function GalaxyBackground() {
     const scene = sceneRef.current;
     if (!scene) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    let frame = 0;
+    const preference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let disposed = false;
+    let loading = false;
+    let stop: (() => void) | undefined;
 
-    const render = () => {
-      frame = 0;
-      const y = Math.max(0, window.scrollY);
-      // Wrap each star plane by exactly one texture tile for uninterrupted travel.
-      scene.style.setProperty('--far-y', -(y * 0.12 % starTile) + 'px');
-      scene.style.setProperty('--near-y', -(y * 0.42 % starTile) + 'px');
-      scene.style.setProperty('--nebula-y', -48 * Math.tanh(y / 1300) + 'px');
-    };
-
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(render);
-    };
-
-    const syncPreference = () => {
-      window.removeEventListener('scroll', schedule);
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-      if (motion.matches) {
-        render();
-        window.addEventListener('scroll', schedule, { passive: true });
-      } else {
-        for (const name of ['--far-y', '--near-y', '--nebula-y']) scene.style.removeProperty(name);
+    async function syncMotion() {
+      if (!preference.matches) {
+        stop?.();
+        stop = undefined;
+        return;
       }
-    };
+      if (loading || stop || !scene) return;
+      loading = true;
+      try {
+        const { startGalaxyMotion } = await import('../galaxy-motion');
+        if (!disposed && preference.matches) stop = startGalaxyMotion(scene, starTile);
+      } catch {
+        // The fully rendered portfolio remains usable if the optional chunk is offline.
+      } finally {
+        loading = false;
+      }
+    }
 
-    syncPreference();
-    motion.addEventListener('change', syncPreference);
+    // Let initial content and the LCP image finish loading before fetching motion.
+    if (document.readyState === 'complete') void syncMotion();
+    else window.addEventListener('load', syncMotion, { once: true });
+    preference.addEventListener('change', syncMotion);
     return () => {
-      motion.removeEventListener('change', syncPreference);
-      window.removeEventListener('scroll', schedule);
-      window.cancelAnimationFrame(frame);
+      disposed = true;
+      preference.removeEventListener('change', syncMotion);
+      window.removeEventListener('load', syncMotion);
+      stop?.();
     };
   }, []);
 

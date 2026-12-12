@@ -134,7 +134,7 @@ const additionalProjects: Project[] = [
     problem: 'The couple needed a digital invitation that could collect guest responses cleanly.',
     role: 'Frontend and integration developer',
     impact: 'Delivered a responsive event experience with RSVP handling and a client-friendly layout.',
-    image: '/assets/rsvp_thumbnail.png',
+    image: '/assets/rsvp-preview.webp',
     tags: ['Next.js', 'Tailwind CSS', 'Supabase', 'Prisma'],
     link: 'https://von-and-sal-rsvp.vercel.app/',
   },
@@ -145,7 +145,7 @@ const additionalProjects: Project[] = [
     problem: 'Users needed a simple and intuitive way to access weather information for their location.',
     role: 'Frontend Developer',
     impact: 'Developed a user-friendly weather dashboard with seamless integration of real-time data and a clean, modern design.',
-    image: '/assets/weathdashboard_thumbnail.png',
+    image: '/assets/weather-preview.webp',
     tags: ['React', 'ShadCN UI', 'TypeScript', 'CSS'],
     link: 'https://weather-dashboard-app-gamma.vercel.app/',
   },
@@ -215,10 +215,12 @@ const experienceItems = [
 ];
 
 function ProjectCard({ project, onWalkthrough }: { project: Project; onWalkthrough?: () => void }) {
+  const isWalkthrough = project.link === '#contact';
   return (
     <article
-      className="depth-surface flex h-full flex-col overflow-clip rounded-2xl border border-slate-200 bg-white shadow-sm transition focus-within:border-brand-500 hover:border-brand-500"
+      className={`depth-surface ${isWalkthrough ? 'walkthrough-card' : ''} flex h-full flex-col overflow-clip focus-within:border-brand-500 hover:border-brand-500`}
     >
+      {isWalkthrough && <div className="walkthrough-edge" aria-hidden="true" />}
       {project.image && <div className="aspect-[16/10] overflow-hidden">
         <img
           src={project.image}
@@ -227,7 +229,7 @@ function ProjectCard({ project, onWalkthrough }: { project: Project; onWalkthrou
           loading="lazy"
         />
       </div>}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${projectStatusStyles[project.status]}`}
@@ -235,7 +237,7 @@ function ProjectCard({ project, onWalkthrough }: { project: Project; onWalkthrou
             {project.status}
           </span>
         </div>
-        <h3 className="text-xl font-bold text-slate-950">{project.title}</h3>
+        <h3 className="project-title text-xl font-bold text-slate-950">{project.title}</h3>
         <p className="mt-3 text-slate-600">{project.summary}</p>
         <div className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
           {project.problem && <p><span className="block font-semibold text-slate-900">Need</span> {project.problem}</p>}
@@ -289,6 +291,8 @@ function App() {
     };
 
     observeNavigation();
+    const initialSection = document.getElementById(window.location.hash.slice(1));
+    if (initialSection) initialSection.scrollIntoView({ behavior: 'instant' });
     window.addEventListener('resize', observeNavigation);
 
     return () => {
@@ -310,7 +314,7 @@ function App() {
               className="inline-flex size-14 shrink-0 items-center justify-center rounded-full"
               aria-label="VonDev homepage"
             >
-              <img src="/assets/VonDev Neon Tech Emblem.png" alt="" width={56} height={56} />
+              <img src="/assets/vondev-emblem.webp" alt="" width={56} height={56} />
             </a>
 
             <div className="hidden lg:block">
@@ -346,7 +350,7 @@ function App() {
         </div>
 
         {isMenuOpen && (
-          <div className="border-t border-slate-200 bg-white lg:hidden">
+          <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
             <div className="space-y-1 px-2 pb-3 pt-2">
               {navItems.map((item) => (
                 <a
@@ -365,15 +369,16 @@ function App() {
       </nav>
 
       <main>
-        <section id="home" className="hero relative overflow-hidden bg-ink pt-16">
+        <section id="home" className="hero pt-16">
+          <div className="hero-orbit" aria-hidden="true" />
 
-          <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[3fr_2fr] lg:gap-12 lg:px-8 lg:py-16">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-16">
             <div className="flex flex-col justify-center">
-              <h1 className="text-balance text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+              <h1 className="text-balance text-[clamp(2rem,5vw,3.75rem)] font-bold leading-tight text-white lg:leading-[1.1]">
                 I build websites and tools that help small teams manage quotes, bookings, and everyday work.
               </h1>
 
-              <p className="mt-5 max-w-xl text-lg leading-7 text-slate-200">
+              <p className="mt-5 max-w-xl text-base leading-7 sm:text-lg text-slate-200">
                 I built a quotation dashboard so teams can create a quote and check its status. My WordPress booking portal gives members one place to review their confirmed trips.
               </p>
 
@@ -413,10 +418,10 @@ function App() {
 
         <TechBanner />
 
-        <section id="portfolio" className="py-20">
+        <section id="portfolio">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="mb-10 text-3xl font-bold sm:text-4xl">Featured client work</h2>
-            <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+            <div className="featured-grid">
               {featuredProjects.map((project) => (
                 <ProjectCard key={project.title} project={project} onWalkthrough={() => setInquiry(walkthrough)} />
               ))}
@@ -424,7 +429,7 @@ function App() {
           </div>
         </section>
 
-        <section id="services" className="bg-slate-50 py-20">
+        <section id="services">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-3xl">
               <h2 className="mt-3 text-3xl font-bold text-slate-950 sm:text-4xl">
@@ -434,7 +439,7 @@ function App() {
 
             <div className="grid gap-6 md:grid-cols-3">
               {services.map((service) => (
-                <div key={service.title} className="depth-surface rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
+                <div key={service.title} className="depth-surface p-5 lg:p-8">
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                     {service.icon}
                   </div>
@@ -447,7 +452,7 @@ function App() {
           </div>
         </section>
 
-        <section id="additional-work" className="bg-white py-20">
+        <section id="additional-work">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="mb-10 text-3xl font-bold sm:text-4xl">Additional work</h2>
             <div className="grid gap-7 md:grid-cols-2">
@@ -458,7 +463,7 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="py-20">
+        <section id="about">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="about-panel max-w-3xl">
               <h2 className="text-3xl font-bold sm:text-4xl">About me and how I work</h2>
@@ -468,13 +473,13 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="bg-slate-50 py-20">
+        <section id="skills">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Technical skills</h2>
 
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {skillGroups.map((group) => (
-                <div key={group.title} className="depth-surface rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div key={group.title} className="depth-surface p-6">
                   <div className="mb-5 flex items-center gap-3 text-brand-600">
                     {group.icon}
                     <h3 className="font-semibold text-slate-950">{group.title}</h3>
@@ -492,7 +497,7 @@ function App() {
           </div>
         </section>
 
-        <section id="experience" className="bg-ink py-20 text-white">
+        <section id="experience" className="text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-3xl">
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">My professional experience</h2>
@@ -547,7 +552,7 @@ function App() {
           </div>
         </section>
 
-        <section id="contact" className="bg-brand-50 py-20">
+        <section id="contact">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className="mt-3 text-3xl font-bold text-slate-950 sm:text-4xl">What would you like to work on?</h2>
@@ -556,8 +561,8 @@ function App() {
               </p>
             </div>
 
-            <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[0.9fr_1.1fr]">
-              <div className="depth-surface rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
+            <div className="mx-auto grid max-w-5xl gap-6 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <div className="depth-surface p-5 lg:p-8">
                 <h3 className="text-2xl font-bold text-slate-950">Get in Touch</h3>
                 <p className="mt-4 leading-7 text-slate-600">
                   Prefer email? You can reach me directly or find my professional profiles below.
@@ -573,7 +578,7 @@ function App() {
                     </span>
                     <span>
                       <span className="block font-semibold text-slate-950">Email</span>
-                      <span>vonfontanilla22@gmail.com</span>
+                      <span className="break-all">vonfontanilla22@gmail.com</span>
                     </span>
                   </a>
 
@@ -619,7 +624,7 @@ function App() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
           <div>
             <a href="#home" aria-label="VonDev homepage" className="inline-flex rounded-full">
-              <img src="/assets/VonDev Neon Tech Emblem.png" alt="" width={64} height={64} />
+              <img src="/assets/vondev-emblem.webp" alt="" width={64} height={64} />
             </a>
             <p className="mt-2 text-slate-400">Business-focused web development and technical support.</p>
           </div>

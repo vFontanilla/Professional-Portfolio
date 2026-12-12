@@ -129,7 +129,7 @@ function ContactForm({ inquiry, onInquiryChange }: ContactFormProps) {
   };
 
   return (
-    <div className="depth-surface rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
+    <div className="depth-surface p-5 lg:p-8">
       {submitStatus === 'success' && (
         <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
           <CheckCircle className="w-5 h-5 text-green-600" />

@@ -1,124 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import "tailwindcss" source("./");
 
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --chart-1: 200, 100%, 60%;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
 section[id] {
   scroll-margin-top: 4rem;
 }
@@ -208,6 +89,7 @@ main h2, #about p, #contact h2 + p, #services a[href="#contact"] {
 
 /* A single fixed scene keeps depth continuous across section boundaries. */
 .galaxy-background {
+  --nebula-y: 0px;
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -247,7 +129,6 @@ main h2, #about p, #contact h2 + p, #services a[href="#contact"] {
   transform: translate3d(0, var(--near-y, 0px), 64px);
 }
 
-main > section[id] { background-color: transparent; }
 #about, #experience, #contact { background-color: #07142d66; }
 
 @media (max-width: 639px) {
@@ -261,8 +142,9 @@ main > section[id] { background-color: transparent; }
 .tech-banner {
   display: flex;
   align-items: center;
-  gap: .5rem;
-  padding: 1rem clamp(.75rem, 3vw, 3rem);
+  padding: .75rem clamp(.75rem, 3vw, 3rem);
+  position: relative;
+  box-shadow: 0 4px 0 #6789bd, 0 10px 22px -10px #030a1c;
   background: #ecf2fc;
   color: var(--color-ink);
 }
@@ -303,6 +185,8 @@ main > section[id] { background-color: transparent; }
   .tech-track { animation-duration: 120s !important; }
 }
 
+main > section:not(#home) { padding-block: clamp(2.75rem, 6vw, 5rem); }
+
 /* The orbital rim sits behind each section on a separate perspective plane. */
 main > section[id] {
   position: relative;
@@ -312,7 +196,7 @@ main > section[id] {
   --orbit-depth: 62deg;
 }
 
-main > section[id]::before {
+main > section[id]:not(.hero)::before, .hero-orbit::before {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -334,9 +218,16 @@ main > section:nth-of-type(even)::before {
   --orbit-angle: 19deg;
 }
 
-#home::before { --orbit-angle: -36deg; }
+.hero-orbit { position: absolute; inset: 0; perspective: 900px; pointer-events: none; --orbit-angle: -36deg; }
 #about::before { --orbit-depth: 48deg; }
 #experience::before { --orbit-angle: 34deg; }
+
+.depth-surface {
+  min-width: 0;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-2xl);
+  background: white;
+}
 
 .depth-surface, .experience-panel, .about-panel {
   box-shadow: 0 2px 0 #88a9d4, 0 6px 0 #18375e, 0 18px 32px -16px #030a1ce6;
@@ -351,7 +242,6 @@ main > section:nth-of-type(even)::before {
 
 .about-panel { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .hero figure img { box-shadow: 3px 4px 0 #4985db, 8px 12px 24px #020a1c88; }
-.tech-banner { position: relative; box-shadow: 0 4px 0 #6789bd, 0 10px 22px -10px #030a1c; }
 
 .depth-surface:is(:hover, :focus-within) {
   box-shadow: 0 2px 0 #a3cbff, 0 7px 0 #29558e, 0 22px 38px -14px #030a1ce6;
@@ -360,20 +250,6 @@ main > section:nth-of-type(even)::before {
 @media (prefers-reduced-motion: no-preference) {
   .depth-surface { transition: box-shadow 200ms ease, border-color 200ms ease; }
 
-  @supports (animation-timeline: view()) {
-    main > section[id] { view-timeline-name: --section-orbit; }
-
-    main > section[id]::before {
-      animation: orbit-pass linear both;
-      animation-timeline: --section-orbit;
-      animation-range: cover;
-    }
-  }
-}
-
-@keyframes orbit-pass {
-  from { transform: perspective(900px) translateY(-2rem) rotateZ(var(--orbit-angle)) rotateX(var(--orbit-depth)) translateZ(-50px); }
-  to { transform: perspective(900px) translateY(5rem) rotateZ(calc(var(--orbit-angle) + 12deg)) rotateX(calc(var(--orbit-depth) - 12deg)) translateZ(35px); }
 }
 
 /* Solid surface colors also serve browsers without backdrop filtering. */
@@ -406,4 +282,54 @@ main > section:nth-of-type(even)::before {
 @media (prefers-reduced-transparency: reduce) {
   nav { background-color: white; backdrop-filter: none; }
   .experience-panel, .about-panel { background-color: #0c1c35; }
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+main :is(h1, h2), .project-title {
+  font-family: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.hero h1 {
+  max-width: 23ch;
+  font-size: clamp(2.4rem, 5.1vw, 4.6rem);
+  line-height: 1.04;
+}
+
+main h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; }
+.featured-grid { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
+.walkthrough-card { position: relative; isolation: isolate; perspective: 800px; }
+
+.walkthrough-edge {
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border: 1px solid #688fcb85;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #c8dfff99, transparent 62%);
+  pointer-events: none;
+}
+
+.walkthrough-card > .flex { padding: clamp(1.5rem, 4vw, 3.5rem); justify-content: center; }
+.walkthrough-card .project-title { max-width: 17ch; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.02; }
+.walkthrough-card a {
+  align-self: flex-start;
+  padding: .75rem 1.25rem;
+  border-radius: 2rem;
+  background: var(--color-brand-700);
+  color: white;
+}
+.walkthrough-card a:hover { background: var(--color-brand-800); }
+
+@media (min-width: 64rem) {
+  .featured-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .walkthrough-card { grid-row: span 2; }
 }
